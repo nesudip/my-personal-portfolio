@@ -93,8 +93,8 @@
 
             <a href="#about" class="btn-box">More About Me</a>
             <a href="Sudip_Gyawali_CV.pdf" download class="btn-box">
-    Download CV
-</a>
+                Download CV
+            </a>
 
         </div>
 
@@ -411,19 +411,21 @@
 
             <div class="contact-form">
 
-                <form action="#">
+                <form name="submit-to-google-sheet">
 
-                    <input type="text" placeholder="Enter Your Name" required>
+                    <input type="text" name="Name" placeholder="Enter Your Name" required>
 
-                    <input type="email" placeholder="Enter Your Email" required>
+                    <input type="email" name="Email" placeholder="Enter Your Email" required>
 
-                    <input type="text" placeholder="Enter Your Subject">
+                    <input type="text" name="Subject" placeholder="Enter Your Subject">
 
-                    <textarea cols="40" rows="10" placeholder="Enter Your Message" required></textarea>
+                    <textarea name="Message" cols="40" rows="10" placeholder="Enter Your Message" required></textarea>
 
                     <input type="submit" value="Send Message" class="send">
 
                 </form>
+
+                <span id="msg"></span>
 
             </div>
 
@@ -431,26 +433,21 @@
 
         <!-- Footer Section -->
 
-        <!-- Professional Footer -->
-
         <footer class="footer">
 
             <div class="footer-container">
 
-
-
                 <div class="footer-bottom">
 
-
                     <p>
-                        <a href="http://www.gyawalisudip.com.np" target="_blank"
-                            style="color: #0ef; text-decoration: none;">Visit My Portfolio</a>
+                        <a href="http://www.gyawalisudip.com.np" target="_blank">
+                            Visit My Portfolio
+                        </a>
                     </p>
 
                     <p>
                         © 2026 Sudip Gyawali | All Rights Reserved
                     </p>
-
 
                     <a href="#home" class="top-btn">
                         <i class='bx bx-up-arrow-alt'></i>
@@ -458,12 +455,37 @@
 
                 </div>
 
+            </div>
+
         </footer>
+        <script>
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbwoUhdqqSX2A9BUSyL2FkxaIWvN7ozgSaOk9mp2ESRqsOFoUoWe9MZyfQqmLOIaBQfsnQ/exec'
+            const form = document.forms['submit-to-google-sheet']
+            const msg = document.getElementById("msg")
 
+            form.addEventListener('submit', e => {
+                e.preventDefault()
 
+                fetch(scriptURL, {
+                    method: 'POST',
+                    body: new FormData(form)
+                })
+                    .then(response => {
+                        msg.innerHTML = "Message sent successfully ✅"
+
+                        setTimeout(function () {
+                            msg.innerHTML = ""
+                        }, 3000)
+
+                        form.reset()
+                    })
+                    .catch(error => {
+                        msg.innerHTML = "Error sending message ❌"
+                        console.error('Error!', error.message)
+                    })
+            })
+        </script>
 
         <script src="main.js"></script>
 
 </body>
-
-</html>
