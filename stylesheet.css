@@ -1233,36 +1233,44 @@ body {
     }
 
 }
-/* ============== FAST SCROLL REVEAL ANIMATION ============== */
+/* ===== PERFORMANCE FIX (NO HTML CHANGE NEEDED) ===== */
+
+/* Stop page loading delay */
 section {
-    opacity: 0;
-    transform: translateY(60px);
-    transition: all 0.65s cubic-bezier(0.25, 0.1, 0.25, 1);
+    opacity: 1;
+    transform: none;
 }
 
-section.visible {
+/* Smooth reveal animation using existing sections */
+section.reveal-active {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    will-change: transform, opacity;
+}
+
+section.reveal-active.show {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Fast & Balanced Delays for All Sections */
-.home { transition-delay: 0.1s; }
-.about { transition-delay: 0.15s; }
-.services { transition-delay: 0.2s; }
-.skills { transition-delay: 0.18s; }
-.portfolio { transition-delay: 0.25s; }
-.contact { transition-delay: 0.22s; }
-
-/* Smooth Card Hover Effects */
-.service-box, 
-.skill-box, 
-.portfolio-box {
-    transition: all 0.4s ease;
+/* Faster hover (important fix) */
+.service-list div,
+.skill-box,
+.row {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
 }
 
-.service-box:hover, 
-.skill-box:hover, 
-.portfolio-box:hover {
-    transform: translateY(-15px) scale(1.03) !important;
-    box-shadow: 0 25px 50px rgba(0, 238, 255, 0.18);
+.service-list div:hover,
+.skill-box:hover,
+.row:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+/* Make images load smoother */
+img {
+    max-width: 100%;
+    height: auto;
 }

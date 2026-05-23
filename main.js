@@ -15,24 +15,22 @@ var typed = new Typed(".text", {
 
 });
 
-//  SCROLL REVEAL ANIMATION 
-document.addEventListener('DOMContentLoaded', () => {
-    
-    const sections = document.querySelectorAll('section');
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, {
-        threshold: 0.2,
-        rootMargin: "0px 0px -80px 0px"
-    });
+const sections = document.querySelectorAll("section");
 
-    sections.forEach(section => {
-        observer.observe(section);
-    });
-
+/* Add animation class automatically */
+sections.forEach(sec => {
+    sec.classList.add("reveal-active");
 });
+
+/* Scroll animation */
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+sections.forEach(sec => observer.observe(sec));
