@@ -102,7 +102,7 @@ body {
     margin: 30px 15px 30px 0;
     transition: .5s ease;
     opacity: 0;
-    animation: slideleft .8s ease forwards;
+    animation: slideleft .1s ease forwards;
     animation-delay: calc(.2s * var(--i));
 }
 
@@ -177,23 +177,32 @@ body {
 /* BUTTON */
 
 .btn-box {
-    display: inline-block;
-    padding: 12px 28px;
-    background: #0ef;
-    color: #081b29;
-    border-radius: 40px;
-    font-size: 16px;
-    text-decoration: none;
-    font-weight: 600;
+     display: inline-block;
     margin-top: 20px;
-    transition: .4s;
-    box-shadow: 0 0 20px #0ef;
+    margin-left: 15px;
+    padding: 12px 28px;
+    background: transparent;
+    color: #0ef;
+    border: 2px solid #0ef;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.5s ease;
+    box-shadow: 0 0 10px rgba(0,238,255,0.3);
 }
 
 .btn-box:hover {
+    background: #0ef;
+    color: #081b29;
+    box-shadow:
+        0 0 20px #0ef,
+        0 0 40px #0ef,
+        0 0 80px #0ef;
     transform: translateY(-5px);
-    box-shadow: 0 0 40px #0ef;
 }
+
+
 
 /* ABOUT */
 
@@ -443,7 +452,7 @@ body {
 /* Percentage Values */
 
 .progress-line.html span::after {
-    content: "90%";
+    content: "85%";
 }
 
 .progress-line.css span::after {
@@ -502,7 +511,7 @@ body {
         0 0 20px #0ef,
         0 0 40px #0ef;
 
-    animation: glow 2s infinite alternate;
+    animation: glow 1s infinite alternate;
 }
 
 /* Percentage */
