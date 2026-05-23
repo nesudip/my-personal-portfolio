@@ -215,19 +215,40 @@ body {
     background: #112b3d;
 }
 
-.about-img {
-    text-align: center;
+.about-img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.about-img img {
-    width: 320px;
-    height: 320px;
-    object-fit: cover;
+.about-img img{
+    width: 400px;
+    height: 400px;
+
     border-radius: 50%;
-    border: 8px solid #0ef;
-    box-shadow: 0 0 30px #0ef;
+
+    object-fit: contain;
+    object-position: top;
+
+    border: 6px solid #0ef;
+
+    box-shadow:
+        0 0 20px #0ef,
+        0 0 40px #0ef,
+        0 0 80px rgba(0,238,255,0.5);
+         mix-blend-mode: screen;
+         mix-blend-mode: lighten;
+
+    background: #112b3d;
+
+    transition: 0.5s ease;
 }
 
+/* Hover Effect */
+
+.about-img img:hover{
+    transform: scale(1.05);
+}
 .about-text h2 {
     font-size: 60px;
 }
