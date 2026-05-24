@@ -505,10 +505,10 @@ body {
 /* Professional Skills */
 
 .professional-skills {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 40px;
+    justify-items: center;
     margin-top: 50px;
 }
 
@@ -526,48 +526,47 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
+    box-sizing: border-box;
     position: relative;
-    box-shadow:
-        0 0 10px #0ef,
-        0 0 20px #0ef,
-        0 0 40px #0ef;
 
-    animation: glow 1s infinite alternate;
+    animation: glowSpread 2.5s ease-in-out infinite;
+    transition: 0.3s ease;
 }
 
-/* Percentage */
-
+/* text */
 .circle span {
-    font-size: 30px;
+    font-size: 16px;
     font-weight: 700;
     color: #fff;
+    line-height: 1.2;
+    padding: 10px;
 }
 
-/* Skill Text */
-
-.skill-box p {
-    margin-top: 20px;
-    font-size: 20px;
-    font-weight: 600;
-    color: #fff;
+/* hover */
+.circle:hover {
+    transform: scale(1.08);
 }
 
-/* Animation */
-
-@keyframes glow {
+/* 🌟 spreading glow animation */
+@keyframes glowSpread {
     0% {
-        transform: scale(1);
         box-shadow:
-            0 0 10px #0ef,
-            0 0 20px #0ef;
+            0 0 5px #0ef,
+            0 0 10px #0ef;
     }
 
-    100% {
-        transform: scale(1.05);
+    50% {
         box-shadow:
             0 0 20px #0ef,
             0 0 40px #0ef,
-            0 0 60px #0ef;
+            0 0 80px #0ef;
+    }
+
+    100% {
+        box-shadow:
+            0 0 5px #0ef,
+            0 0 10px #0ef;
     }
 }
 
@@ -1136,18 +1135,21 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .professional-skills{
+      .professional-skills {
         gap: 25px;
     }
 
-    .circle{
-        width: 130px;
-        height: 130px;
+      .circle {
+        width: 120px;
+        height: 120px;
+        border: 8px solid #0ef;
     }
 
-    .circle span{
-        font-size: 24px;
+
+    .circle span {
+        font-size: 16px;
     }
+}
 
     .skill-box p{
         font-size: 18px;

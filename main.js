@@ -17,7 +17,7 @@ var typed = new Typed(".text", {
 
 const sections = document.querySelectorAll("section");
 
-/* Add animation class automatically */
+/* Add animation  */
 sections.forEach(sec => {
     sec.classList.add("reveal-active");
 });
